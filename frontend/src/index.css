@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --tf-bg: #020612;
+  --tf-panel: rgba(6, 17, 38, 0.72);
+  --tf-border: rgba(38, 132, 255, 0.28);
+  --tf-cyan: #00e5ff;
+  --tf-blue: #2563eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 42%, rgba(0, 145, 255, 0.14), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 15% 15%, rgba(88, 28, 135, 0.16), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 85%, rgba(6, 182, 212, 0.11), transparent 60%),
+    linear-gradient(180deg, #020714 0%, #030a1a 55%, #02050f 100%);
+  background-attachment: fixed;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* SOC Glassmorphism Panel */
+.soc-panel {
+  background: linear-gradient(160deg, rgba(8, 23, 52, 0.78) 0%, rgba(4, 12, 29, 0.86) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: 14px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(125, 211, 252, 0.14),
+    0 0 18px rgba(14, 165, 233, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  position: relative;
+}
+
+.soc-panel:hover {
+  border-color: rgba(56, 189, 248, 0.42);
+  box-shadow:
+    0 10px 36px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(125, 211, 252, 0.22),
+    0 0 24px rgba(0, 229, 255, 0.12);
+}
+
+.soc-panel-flat {
+  background: linear-gradient(160deg, rgba(8, 23, 52, 0.72) 0%, rgba(4, 12, 29, 0.82) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+}
+
+.soc-corner-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 14px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.38), transparent 35%, transparent 65%, rgba(59, 130, 246, 0.35));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Subtle animated cyber grid background */
+.cyber-grid-bg {
+  background-image:
+    linear-gradient(rgba(14, 165, 233, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14, 165, 233, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Animated top bar active tab */
+.nav-tab-active {
+  background: linear-gradient(180deg, rgba(14, 116, 224, 0.32) 0%, rgba(6, 182, 212, 0.18) 100%);
+  border-bottom: 2px solid #00e5ff;
+  box-shadow: 0 6px 18px -6px rgba(0, 229, 255, 0.65);
+  color: #f0f9ff;
+}
+
+/* Pulse & Rotate Animations */
+@keyframes pulseSlow {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes dashFlow {
+  to { stroke-dashoffset: -48; }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(250%); }
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 3.4s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 24s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spinReverse 18s linear infinite;
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 8 6;
+  animation: dashFlow 2.2s linear infinite;
+}
+
+/* Custom Inputs */
+.tf-input {
+  width: 100%;
+  background: rgba(3, 12, 30, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.tf-input:focus {
+  border-color: #00e5ff;
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.14);
+}
+
+.tf-btn-primary {
+  background: linear-gradient(90deg, #0284c7 0%, #06b6d4 50%, #2563eb 100%);
+  background-size: 200% auto;
+  color: white;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: background-position 0.3s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 4px 18px rgba(6, 182, 212, 0.3);
+}
+
+.tf-btn-primary:hover {
+  background-position: right center;
+  box-shadow: 0 6px 26px rgba(0, 229, 255, 0.45);
+  transform: translateY(-1px);
+}
+
+.tf-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.tf-btn-ghost {
+  background: rgba(15, 37, 74, 0.55);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #bae6fd;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.tf-btn-ghost:hover {
+  background: rgba(14, 165, 233, 0.18);
+  border-color: rgba(0, 229, 255, 0.55);
+  color: #ffffff;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(4, 11, 28, 0.7);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(14, 165, 233, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.55);
+}
